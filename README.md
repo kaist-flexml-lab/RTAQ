@@ -14,7 +14,7 @@
   </a>
 </p>
 
-# RTAQ - Termination-Aware Extreme Low-Bit Quantization of MoE Reasoning Models
+# RTAQ - Termination-Aware Extreme Low-Bit Quantization for Mixture of Experts Architectures
 
 Training-free quantization of the routed experts of a Mixture-of-Experts reasoning model to about 2 bits, without
 losing the model's ability to *stop thinking*.
