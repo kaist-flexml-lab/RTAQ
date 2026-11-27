@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="48" viewBox="0 0 212 48" role="img" aria-label="Project Page">
+  <rect x="1" y="1" width="210" height="46" rx="23" fill="#0b0b0c" stroke="#0b0b0c" stroke-width="1.5"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 13)">
+    <circle cx="11" cy="11" r="10"/>
+    <path d="M1 11h20M11 1c3 3 4.5 6.5 4.5 10S14 18 11 21M11 1C8 4 6.5 7.5 6.5 11S8 18 11 21"/>
+  </g>
+  <text x="58" y="30.5" fill="#ffffff" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="0.2">Project Page</text>
+  <path d="M176 18l6 6-6 6" fill="none" stroke="#d7141c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
