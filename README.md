@@ -14,7 +14,7 @@
   </a>
 </p>
 
-# RTAQ - Termination-Aware Extreme Low-Bit Quantization for Mixture of Experts Architectures
+# RTAQ : Termination-Aware Extreme Low-Bit Quantization for Mixture of Experts Architectures
 
 Training-free quantization of the routed experts of a Mixture-of-Experts reasoning model to about 2 bits, without
 losing the model's ability to *stop thinking*.
@@ -28,18 +28,20 @@ A final codebook-constrained correction keeps every expert on its allocated grid
 Reference configuration: **Qwen3.6-35B-A3B** (40 layers x 256 routed experts, top-8). The routed experts hold 91.8% of
 the parameters; quantizing them to 2.02 bits brings the whole model to about 3 bits/weight.
 
-## Method in one paragraph
+## Method
 
 **Stage I - codebook bank** (`src/stage1_*.py`). For every routed expert matrix and every level count K in {3,...,9}, a
 row-affine scalar codebook `W_ij ~ mu_i + alpha_i * c[q_ij]` is fitted to an activation-weighted histogram of the
 row-normalised weights: the codebook is the exact weighted 1-D k-means solution (one dynamic program, backtracked for
 every K), codes and row affine pairs are refined by five rounds of coordinate descent, and the affine pair is finally
 re-solved against the full routed-input second moment. K = 3 takes the symmetric ternary path.
+
 **Stage II - termination-aware allocation** (`src/stage2_*.py`). The cost of each (expert, K) is the BF16-anchored
 diagonal empirical-Fisher loss increase of its output perturbation on 16 calibration documents. Experts selected at
 >= 80% of the closing positions of recorded reasoning traces and at < 30% of ordinary reasoning positions are pinned at
 K = 8 outside the budget; the rest are allocated by a multiple-choice knapsack (Lagrangian bisection plus greedy fill)
 inside a trust region around K = 4, and the candidate with the lowest held-out calibration NLL is kept.
+>
 **Stage III - correction** (`src/stage3_*.py`). Per expert, routing-weighted curvature from the routed inputs, GPTQ code
 reassignment inside the fixed codebook, an H-weighted refit of each row's (mu, alpha), and one least-squares output gain
 folded into `down_proj`. Nothing about the bit width, codebooks or storage layout changes.
